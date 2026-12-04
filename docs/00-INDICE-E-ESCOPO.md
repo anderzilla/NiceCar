@@ -15,37 +15,39 @@
 | [06 — pagamentos e repasses](06-PAGAMENTOS-E-REPASSES.md) | Separação SaaS, pagamento automotivo, ledger e payout |
 | [07 — administração, segurança e LGPD](07-ADMIN-SEGURANCA-E-LGPD.md) | Console, controles, dados pessoais e governança |
 | [08 — roadmap, riscos e testes](08-ROADMAP-RISCOS-E-TESTES.md) | Fases, riscos e estratégia de validação |
-| [09 — auditoria técnica](09-AUDITORIA-TECNICA.md) | Evidências verificadas no checkout e no GitHub |
+| [09 — auditoria técnica](09-AUDITORIA-TECNICA.md) | Evidências verificadas no workspace e GitHub |
 | [10 — plano de entregas](10-PLANO-DE-ENTREGAS.md) | Entregáveis separados entre docs, código, infraestrutura e testes |
+| [Pacote Antigravity](antigravity/README.md) | Prompt mestre e pacote de tarefas para desenvolver o sistema completo |
 
 ## Escopo em camadas
 
 Para conciliar decisões de momentos diferentes, o NiceCar é descrito em três camadas:
 
-1. **Demo/MVP especificado:** gestão de oficinas de estética automotiva. O arquivo de escopo congelado é `ia/contexto/09-escopo-demo.md`; inclui autenticação/RBAC, clientes PF/PJ e veículos, catálogo, OS, checklists, extras aprovados, portal, estoque, financeiro básico, auditoria e aparência/white-label demonstrativo. Gateway e NF são mocks. A demonstração principal é uma oficina de estética.
-2. **Visão do produto:** ecossistema com consumidor, prestador completo, prestador independente de serviço rápido e administração NiceCar. Inclui marketplace, conta do consumidor, histórico veicular compartilhado com autorização e pagamentos de serviços rápidos. É visão de produto, não escopo já entregue.
-3. **Expansão por segmentos:** Lavacar, Estética, Martelinho, Autoelétrica, Mecânica nacional, Mecânica importados, Mecânica de elétricos, Borracharia, Performance e Mecânica de luxo. São oportunidades de segmentação da plataforma; a existência de um nome na lista não significa aprovação, implementação ou compromisso de lançamento no MVP.
+1. **Demonstração atual:** protótipo/modelo básico usado para visualizar uma parte do funcionamento. O estado real do demo precisa ser revalidado no workspace antes de reaproveitar qualquer código.
+2. **MVP operacional especificado:** gestão de oficinas de estética automotiva, com autenticação/RBAC, clientes PF/PJ e veículos, catálogo, OS, checklists, extras aprovados, portal, estoque, financeiro básico, auditoria e aparência/white-label demonstrativo. No contexto local, gateway e NF são mocks. O roteiro de demo não equivale ao sistema pronto.
+3. **Sistema completo pretendido:** ecossistema com consumidor, prestador completo, prestador independente de serviço rápido e administração NiceCar; marketplace, conta do consumidor, histórico veicular compartilhado com autorização, assinaturas, pagamentos e repasses.
+4. **Expansão por segmentos:** Lavacar, Estética, Martelinho, Autoelétrica, Mecânica nacional, Mecânica importados, Mecânica de elétricos, Borracharia, Performance e Mecânica de luxo. São frentes de produto a construir por etapas; não são sistemas já entregues.
 
-A arquitetura deve permitir evolução sem replicar o núcleo, mas só deve ativar novos fluxos após validar demanda, segurança, operação e critérios de aceite.
+O plano completo não reduz o objetivo final; ordena a construção para que a demonstração inicial evolua sem comprometer segurança, dados ou operação.
 
 ## Estado das decisões
 
-- **Base de regras para a demo:** `ia/contexto/02-regras-negocio.md`, IDs RN-xx; estados: `03-estados-os.md`, IDs ST-xx; permissões: `04-rbac.md`; decisões arquiteturais: `08-decisoes.md`, ADR-xx.
-- **Planejamento humano:** os documentos existentes em `docs/01` e `docs/02` preservam a visão mais ampla.
-- **Conflitos/pendências:** pagamentos marketplace, entidade consumidor global, fronteira dos dados entre oficinas, adesão dos dez módulos e condições comerciais precisam de aprovação explícita. Estão marcados como proposta ou decisão em aberto nos documentos.
-- **Evidência de código:** somente o que foi encontrado no repositório é chamado de implementado. Ver auditoria.
+- **Regras do MVP de estética:** `ia/contexto/02-regras-negocio.md`, IDs RN-xx; estados: `03-estados-os.md`, IDs ST-xx; permissões: `04-rbac.md`; decisões arquiteturais: `08-decisoes.md`, ADR-xx.
+- **Visão e expansão:** documentos 01, 02, 03 e o pacote Antigravity deste diretório.
+- **Conflitos/pendências:** pagamentos marketplace, entidade consumidor global, fronteira dos dados entre oficinas, adesão dos dez módulos e condições comerciais precisam de decisão explícita. O pacote Antigravity inclui um registro de decisões.
+- **Implementação:** somente evidência de código e validação permite marcar uma capacidade como pronta.
 
 ## Vocabulário de estado
 
-- **Confirmado no contexto:** regra escrita como regra de negócio do MVP; ainda requer código e teste para ser considerado implementado.
-- **Planejado:** aparece em roadmap, backlog ou tarefa ainda não concluída.
-- **Proposta:** recomendação arquitetural/comercial aguardando validação.
-- **Não evidenciado:** não encontrado no código acessível durante a auditoria.
-- **Implementado e validado:** exige código presente e evidência de verificação; nenhum fluxo funcional atingiu este estado nesta auditoria.
+- **Confirmado no contexto:** requisito escrito para o MVP; ainda requer código e teste para ser considerado entregue.
+- **Planejado:** incluído em roadmap ou backlog.
+- **Proposta:** recomendação aguardando validação.
+- **Não evidenciado:** não encontrado no código acessível na auditoria.
+- **Implementado e validado:** código presente e critério de aceite comprovado.
 
 ## Fonte, escopo e precedência
 
 1. Evidência no código/ambiente prova estado de implementação.
-2. Regras RN/ST/ADR no contexto local descrevem o MVP de estética e suas decisões.
-3. Decisões aprovadas em conversas definem visão e política comercial; propostas permanecem identificadas como tal.
-4. Este conjunto documental consolida os itens acima e não transforma recomendação em decisão.
+2. Regras RN/ST/ADR no contexto local descrevem regras já decididas para o MVP de estética.
+3. Visão de produto e decisões aprovadas em conversa definem sistema completo; itens comerciais/procedurais ainda em aberto permanecem identificados como tal.
+4. O pacote Antigravity governa ordem de execução e qualidade; não altera regras de negócio sem registrar decisão.

@@ -13,37 +13,30 @@ Este plano define categorias independentes. A existência de um item documental 
 - [x] Administração, segurança e LGPD.
 - [x] Roadmap, riscos e estratégia de testes.
 - [x] Auditoria com evidência do repositório e limitações.
-- [x] Separação explícita dos entregáveis.
+- [x] Pacote de execução do sistema completo no Antigravity: prompt mestre, fases, backlog, template de tarefa, decisões e checklist.
 - [x] README apontando para a documentação.
 
 **Aceite documental:** escopo e status distinguem confirmado/proposto/não evidenciado; referências funcionam; nenhum segredo foi adicionado.
 
 ## B. Código de produto — não implementado nesta auditoria
 
-### Fundação de repositório
-- [ ] Restaurar clone Git correto no workspace e reconciliar com `main`.
-- [ ] Manifests de cada app/pacote e scripts coerentes.
-- [ ] Configuração de ambiente documentada e `.env.example` sem valores reais.
-- [ ] CI e lint/typecheck/test mínimos reproduzíveis.
+### Fundação e evolução do demo
+- [ ] Revalidar a demonstração no workspace correto e mapear o que pode ser reaproveitado.
+- [ ] Restaurar/reconciliar clone Git no workspace, preservar alterações e criar baseline de CI.
+- [ ] Manifests de cada app/pacote, scripts e infraestrutura coerentes.
+- [ ] Entregar identidade, tenant, RBAC e auditoria antes de abrir dados operacionais.
+- [ ] Evoluir a demonstração em fatias verticais com migrações, telas, API, testes e documentação juntos.
 
-### Demo de estética
-- [ ] Backend, schema/migrations e seed fictício.
-- [ ] Autenticação, isolamento de tenant, RBAC e serialização conforme RN-80–83.
-- [ ] Clientes PF/PJ, veículos e subusuários.
-- [ ] Catálogo, agenda, OS, estados, checklists, timeline e extras aprováveis.
-- [ ] App/PWA de execução, portal e aprovações.
+### Sistema completo
+- [ ] Clientes PF/PJ, conta do consumidor, veículos e relacionamentos autorizados entre prestadores.
+- [ ] Catálogo, busca, pedidos, orçamento, agenda, atendimento de oficina e despacho de serviço rápido.
+- [ ] OS, checklists, estados, timeline, aprovações e extras.
+- [ ] Aplicações web, PWA e portal do consumidor.
 - [ ] Estoque, financeiro gerencial, caixa, DRE básico, comissão e auditoria.
-- [ ] Marca/white-label dentro do escopo demo.
-- [ ] Integrações de pagamento e NF somente mock na demo.
-
-### Expansão de produto
-- [ ] Assinatura SaaS e entitlement real.
-- [ ] Conta global/relacionamento multiestabelecimento com consentimentos.
-- [ ] Console interno separado e controles de suporte.
-- [ ] App marketplace para prestador rápido.
-- [ ] PSP, ledger, reconciliação, disputas e payouts.
-- [ ] Segmentos adicionais aprovados, em ondas; análise especial para elétricos.
-- [ ] Clube de fidelidade, parceiros e domínio próprio conforme decisões comerciais.
+- [ ] Administração interna, catálogo e assinatura SaaS, planos e entitlement.
+- [ ] Marketplace: PSP, ledger, conciliação, disputas e payout, após decisões comerciais/jurídicas.
+- [ ] Módulos especializados adicionais aprovados, em ondas; análise especial para elétricos.
+- [ ] LGPD operacional, white-label, notificações e integrações.
 
 **Aceite de código:** critério específico por tarefa, migração revisada, testes e revisão de segurança; não inferir implementação de nomes de diretório ou documentação.
 
@@ -59,15 +52,17 @@ Este plano define categorias independentes. A existência de um item documental 
 
 - [ ] Unitários por regra RN; APIs, RBAC e isolamento tenant.
 - [ ] Constraints, Decimal, concorrência de agenda e append-only.
-- [ ] E2E do roteiro congelado da demo.
+- [ ] E2E do roteiro congelado da demo e dos fluxos do sistema completo.
 - [ ] Acessibilidade e fluxo móvel nas superfícies previstas.
 - [ ] Teste de restauração, webhook duplicado/fora de ordem e conciliação.
 - [ ] Revisão LGPD, segurança e teste de invasão antes de produção.
 
 ## Ordem de execução sugerida
 
-1. Estabelecer clone correto e CI reproduzível.
-2. Confirmar escopo demo e fechar decisões bloqueantes de tenant, consumidor e pagamento.
-3. Implementar fundação de segurança/tenant/RBAC antes de dados operacionais.
-4. Entregar núcleo e roteiro estética ponta a ponta.
-5. Validar piloto e operação; só então contratar, marketplace e novas verticais.
+1. Revalidar o demo e o checkout Git real sem descartar trabalho.
+2. Confirmar decisões bloqueantes de tenant, consumidor e pagamentos.
+3. Implementar base técnica e segurança multi-tenant.
+4. Evoluir o núcleo operacional de estética com fluxo ponta a ponta.
+5. Completar gestão, portal, apps, administração e finanças SaaS.
+6. Implementar marketplace e segmentos adicionais após gates de produto, operação e compliance.
+7. Realizar validação de produção, recuperação e ensaio com usuários.
