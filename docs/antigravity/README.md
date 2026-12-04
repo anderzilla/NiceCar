@@ -8,8 +8,8 @@ Leia o [blueprint](../arquitetura/README.md), as [instruções dos agentes](../a
 
 ## Arquivos
 
-- [Prompt mestre](PROMPT-MESTRE.md): instruções permanentes para a sessão de implementação.
-- [Agentes especializados](../agents/PROMPTS-POR-PAPEL.md): papéis e instruções reutilizáveis para produto, backend, web, mobile, UX, QA, segurança e operação.
+- [Prompt mestre vigente — Python + Next.js](PROMPT-MESTRE-PYTHON-NEXT.md): instruções da sessão de implementação. O arquivo antigo PROMPT-MESTRE.md permanece preservado, mas está superado para decisões de stack.
+- [Agentes especializados](../agents/PROMPTS-POR-PAPEL.md): papéis e instruções para produto, backend, web, mobile, UX, QA, segurança e operação.
 - [Princípios de UX](../agents/UX-PRINCIPIOS.md): simplicidade para clientes e prestadores automotivos.
 - [AG-00 — Revalidar demo e baseline](00-REVALIDAR-DEMO.md): primeira tarefa, somente leitura.
 - [Fases e gates](01-FASES-E-DEPENDENCIAS.md): ordem sugerida, dependências e critérios de saída.
@@ -21,16 +21,16 @@ Leia o [blueprint](../arquitetura/README.md), as [instruções dos agentes](../a
 ## Como iniciar
 
 1. Abra no Antigravity a raiz local G:\NiceCar (ou a raiz equivalente deste workspace).
-2. Confirme que codigo/ é o clone de anderzilla/NiceCar; não substitua nem apague a demonstração durante a verificação.
-3. Cole o [Prompt mestre](PROMPT-MESTRE.md) nas instruções da tarefa/sessão.
-4. Execute primeiro o prompt de AG-00. Essa etapa não altera código; ela confirma qual demo existe, em qual branch e como ela se relaciona ao repositório.
-5. Depois de AG-00, valide ADRs e decida explicitamente a hospedagem Next.js: runtime Node para recursos de servidor ou exportação estática com limitações. Isso trata apenas da camada web; o backend de negócio continua Python.
+2. Confirme que codigo/ é o clone de anderzilla/NiceCar; preserve a demonstração.
+3. Cole o [prompt mestre vigente](PROMPT-MESTRE-PYTHON-NEXT.md) nas instruções da sessão.
+4. Execute AG-00 sem editar código para confirmar demo, branch, estado local e relação com o repositório.
+5. Depois de AG-00, valide ADRs e decida explicitamente a hospedagem Next.js: runtime Node para recursos de servidor ou exportação estática com limitações. Isso trata apenas da camada web; backend de negócio continua Python.
 6. Após validar o baseline, escolha os próximos épicos desimpedidos em fases e backlog. Faça uma tarefa vertical por vez.
 7. Atualize estado, evidências, decisões e links ao final de cada tarefa.
 
 ## Regra de preservação
 
-A auditoria GitHub encontrou um scaffold. Anderson confirmou que existe uma demonstração básica. Portanto, AG-00 deve localizar a demonstração correta no workspace e registrar evidência antes de criar, mover ou substituir arquivos. Se o demo estiver em outra pasta/branch, ou houver mudança local não commitada, preservar e explicitar caminho/base usados.
+A auditoria GitHub encontrou um scaffold. O proprietário confirmou uma demonstração básica. AG-00 deve localizar a demonstração correta e registrar evidência antes de criar, mover ou substituir arquivos. Se o demo estiver em outra pasta/branch ou houver mudança local não commitada, preserve e explicite caminho/base usados.
 
 ## Regras de escopo
 
