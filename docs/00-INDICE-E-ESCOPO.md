@@ -17,8 +17,13 @@
 | [08 — roadmap, riscos e testes](08-ROADMAP-RISCOS-E-TESTES.md) | Fases, riscos e estratégia de validação |
 | [09 — auditoria técnica](09-AUDITORIA-TECNICA.md) | Evidências verificadas no workspace e GitHub |
 | [10 — plano de entregas](10-PLANO-DE-ENTREGAS.md) | Entregáveis separados entre docs, código, infraestrutura e testes |
-| [Blueprint de arquitetura](arquitetura/README.md) | Arquitetura greenfield, aplicações, Clean Architecture, qualidade e operação |
-| [Pacote Antigravity](antigravity/README.md) | Prompt mestre e pacote de tarefas para desenvolver o sistema completo |
+| [Blueprint de arquitetura](arquitetura/README.md) | Arquitetura greenfield, Python, Next.js/React, mobile, Clean Architecture e qualidade |
+| [Agentes e princípios de UX](agents/README.md) | Papéis Antigravity e orientação de usabilidade para públicos automotivos |
+| [Pacote Antigravity](antigravity/README.md) | Prompt vigente, fases, backlog e critérios de aceite |
+
+## Direção tecnológica vigente
+
+Backend de negócio e jobs em Python; aplicações web Next.js com React; aplicativos móveis React Native. Uma API Python central atende as diferentes superfícies. FastAPI é framework candidato, ainda sujeito à validação em ADR. Next.js precisa de Node.js para desenvolvimento/build e pode requerer runtime web, dependendo da hospedagem; isso não significa backend de negócio em Node. A decisão de hospedagem da web segue pendente na ADR-NC-004.
 
 ## Escopo em camadas
 
@@ -33,14 +38,14 @@ O plano completo não reduz o objetivo final; ordena a construção para que a d
 
 ## Estado das decisões
 
-- **Regras do MVP de estética:** `ia/contexto/02-regras-negocio.md`, IDs RN-xx; estados: `03-estados-os.md`, IDs ST-xx; permissões: `04-rbac.md`; decisões arquiteturais: `08-decisoes.md`, ADR-xx.
+- **Regras do MVP de estética:** ia/contexto/02-regras-negocio.md, IDs RN-xx; estados: 03-estados-os.md, IDs ST-xx; permissões: 04-rbac.md; decisões arquiteturais: 08-decisoes.md, ADR-xx.
 - **Visão e expansão:** documentos 01, 02, 03 e o pacote Antigravity deste diretório.
-- **Conflitos/pendências:** pagamentos marketplace, entidade consumidor global, fronteira dos dados entre oficinas, adesão dos dez módulos e condições comerciais precisam de decisão explícita. O pacote Antigravity inclui um registro de decisões.
+- **Conflitos/pendências:** framework Python, hospedagem/uso de runtime do Next.js, pagamentos marketplace, entidade consumidor global, fronteira dos dados entre oficinas, adesão dos dez módulos e condições comerciais precisam de decisão explícita.
 - **Implementação:** somente evidência de código e validação permite marcar uma capacidade como pronta.
 
 ## Vocabulário de estado
 
-- **Confirmado no contexto:** requisito escrito para o MVP; ainda requer código e teste para ser considerado entregue.
+- **Confirmado no contexto:** requisito escrito; ainda requer código e teste para ser considerado entregue.
 - **Planejado:** incluído em roadmap ou backlog.
 - **Proposta:** recomendação aguardando validação.
 - **Não evidenciado:** não encontrado no código acessível na auditoria.
