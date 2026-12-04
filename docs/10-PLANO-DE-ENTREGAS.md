@@ -13,7 +13,8 @@ Este plano define categorias independentes. A existência de um item documental 
 - [x] Administração, segurança e LGPD.
 - [x] Roadmap, riscos e estratégia de testes.
 - [x] Auditoria com evidência do repositório e limitações.
-- [x] Pacote de execução do sistema completo no Antigravity: prompt mestre, fases, backlog, template de tarefa, decisões e checklist.
+- [x] Blueprint greenfield: backend modular, frontends por público, apps móveis, segurança, testes e operação.
+- [x] Pacote Antigravity atualizado para usar o blueprint como arquitetura de referência.
 - [x] README apontando para a documentação.
 
 **Aceite documental:** escopo e status distinguem confirmado/proposto/não evidenciado; referências funcionam; nenhum segredo foi adicionado.

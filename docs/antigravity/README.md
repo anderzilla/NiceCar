@@ -2,6 +2,10 @@
 
 Este pacote orienta o Antigravity a evoluir a demonstração inicial para o sistema completo. Ele é um plano de engenharia e um conjunto de prompts; não é código de produto.
 
+## Arquitetura de referência
+
+Antes de implementar, leia o [blueprint completo](../arquitetura/README.md) e confirme/registre as ADRs técnicas. O demo serve como referência de comportamento; o produto será criado em uma base limpa, sem copiar cegamente a estrutura do protótipo.
+
 ## Arquivos
 
 - [Prompt mestre](PROMPT-MESTRE.md): instruções permanentes para a sessão de implementação.

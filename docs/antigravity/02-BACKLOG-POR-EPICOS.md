@@ -2,11 +2,11 @@
 
 Cada item abaixo deve virar uma tarefa pequena no [modelo](03-MODELO-DE-TAREFA.md). Não implemente o backlog inteiro num único prompt.
 
-## AG-01 — baseline, escopo e arquitetura
-Confirmar demo/repo/stack; decidir escopo MVP versus visão; registrar mapa de domínios, ADRs e plano de migração do protótipo. Aceite: cada requisito liga a evidência, decisão ou pendência; demo preservado.
+## AG-01 — arquitetura greenfield e ADRs
+Converter o blueprint em decisões confirmadas: aplicações/deploys, runtime/frameworks suportados, contratos, módulos, dados, autenticação e infra. Produzir diagramas e ADRs, mantendo demo intacto. Aceite: dependências por camada verificáveis; opções e decisões humanas bloqueantes registradas.
 
-## AG-02 — monorepo e ambientes reproduzíveis
-Completar manifests, scripts, Docker/dev services, env example seguro, setup limpo, lint/typecheck/test/CI. Aceite: instalação e build reproduzíveis sem segredo nem serviço manual não documentado.
+## AG-02 — scaffold limpo, CI e ambientes reproduzíveis
+Criar aplicações/pacotes novos conforme AG-01, sem misturar demo: API, worker, web por público, apps móveis, contratos, tokens e configs. Aceite: apps compilam separadamente e boundaries arquiteturais são verificadas em CI.
 
 ## AG-03 — identidade, tenant, unidade e RBAC
 Autenticação, sessão, empresas/unidades, associação, perfis, permissões, escopo e serializer. Aceite: matriz de allow/deny; teste cruzado entre tenants; leitura sensível auditada; sem vazamento de valores (RN-80–83).

@@ -6,8 +6,8 @@ A ordem abaixo entrega o objetivo completo sem confundir demonstração com prod
 |---|---|---|---|
 | 0 — baseline e produto | AG-00–01 | localizar demo, validar repositório e fechar decisões bloqueantes | inventário aprovado; alterações existentes preservadas |
 | 1 — fundação | AG-02–03 | monorepo executável, ambientes, arquitetura, CI, identidade/tenant/RBAC | build limpo; isolamento e sessão testados |
-| 2 — núcleo oficina | AG-04–06 | clientes, veículos, catálogo, agenda, OS, check-in, extras e timeline | fluxo principal da oficina e regras RN comprovados |
-| 3 — operação e cliente | AG-07–08 | PWA/equipe, portal, aprovações e notificações | ponta a ponta em dispositivos-alvo com acesso correto |
+| 2 — identidade e domínio seguro | AG-03–04 | identidade, tenant, RBAC, consumidores, prestadores e veículos | allow/deny, isolamento e relações testados |
+| 3 — operações de oficina | AG-05–08 | catálogo, agenda, OS, portal, app de operação, estoque e finanças | fluxo estética ponta a ponta e experiência mobile |
 | 4 — administração e comercial SaaS | AG-09–10 | painel plataforma, planos, assinatura, módulo/entitlement | estado contratual idempotente; papel interno segregado |
 | 5 — financeiro e marketplace | AG-11–12 | serviço rápido, PSP, ledger, conciliação, disputa e payout | decisão financeira/jurídica aprovada; sandbox e reconciliação aprovados |
 | 6 — segmentos | AG-13 | dez módulos sobre núcleo comum por onda | cada segmento tem especialista, fluxo, dados e testes próprios |

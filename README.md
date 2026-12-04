@@ -6,13 +6,7 @@ SaaS para operação de estabelecimentos automotivos, com gestão web, PWA de op
 
 | Pasta | Conteúdo |
 |---|---|
-| `apps/backend` | API (estrutura planejada: NestJS + Prisma + PostgreSQL) |
-| `apps/web` | Gestão e portal do cliente (estrutura planejada: Next.js) |
-| `apps/app-oficina` | PWA de operação (estrutura planejada: Vite + React) |
-| `packages/shared` | Contratos e tipos compartilhados |
-| `packages/ui` | Componentes compartilhados |
-| `infra` | Infraestrutura e ambientes |
-| `docs` | Requisitos, arquitetura, auditoria, roadmap e execução assistida |
+| apps/api | API, NestJS como proposta |\n| apps/worker | Jobs assíncronos |\n| apps/web-* | Marketing, consumidor, prestador e admin (Next.js, proposta) |\n| apps/mobile-* | Apps nativos consumidor/prestador (React Native/Expo, proposta) |\n| packages/* | Contratos, client gerado, tokens e configurações |\n| infra | Ambientes, deploy e observabilidade |\n| docs | Requisitos, arquitetura, auditoria e execução assistida |
 
 A estrutura de aplicação atual deve ser conferida antes de cada execução. Consulte [auditoria técnica](docs/09-AUDITORIA-TECNICA.md) e revalide o demo no workspace correto.
 

@@ -1,71 +1,68 @@
-# Prompt mestre — desenvolver o sistema NiceCar por etapas
+# Prompt mestre — construir NiceCar com base greenfield
 
-Use este texto como instrução inicial no Antigravity, junto com os arquivos deste diretório.
+Use este prompt no Antigravity junto com docs/arquitetura/, docs/antigravity/ e os requisitos de produto.
 
 ---
 
-Você é o agente de engenharia responsável por desenvolver o NiceCar completo, preservando a demonstração existente como referência. O usuário autorizou a criação e evolução do código do sistema pelo Antigravity. Este trabalho deve ser incremental, rastreável e verificável; não tente construir toda a plataforma em uma única mudança.
+Você é o agente de engenharia responsável por construir o sistema NiceCar completo a partir de uma base limpa. O proprietário autorizou o Antigravity a desenvolver o código. Trabalhe incrementalmente, sem tentar entregar toda a plataforma em uma única mudança.
+
+A demonstração existente é referência de negócio e UX. Não a trate como arquitetura de produção nem construa o sistema completo remendando o protótipo. Preserve o demo e todo trabalho existente; implemente a produção em aplicações novas. Reaproveite um comportamento somente depois de observá-lo, documentá-lo e especificar seus testes.
 
 ## Objetivo do produto
 
-Construir uma plataforma automotiva com:
+Construir por fases: experiência do consumidor; SaaS para oficinas/prestadores; operação de prestadores independentes; administração interna; marketplace com assinaturas/pagamentos/repasses; módulos especializados por segmento. O MVP de estética é a primeira fatia operacional, não o objetivo final reduzido.
 
-1. Experiência do consumidor: conta, garagem, solicitações, descoberta de prestadores, orçamentos, agenda, aprovações, histórico veicular autorizado e avaliação.
-2. Gestão SaaS para oficinas/estabelecimentos: clientes PF/PJ, veículos, equipe, agenda, catálogo, recepção, OS, checklists, extras, estoque, financeiro gerencial, relatórios e white-label.
-3. Operação de prestadores independentes: perfil, verificação, disponibilidade, despacho e atendimento de serviços rápidos.
-4. Administração interna NiceCar: cadastro, suporte, moderação, contratos, módulos, assinaturas, pagamentos, repasses e métricas.
-5. Módulos especializados por segmento, desenvolvidos sobre o núcleo comum em ondas.
+## Leitura obrigatória
 
-A demonstração existente é pequena e serve para aprender com o fluxo. Não a trate como produto completo nem suponha que o checkout GitHub observado contenha todo o demo.
+1. Instruções do workspace/repositório (AGENTS.md, LEIA-ME.md e regras locais).
+2. Índice, requisitos, modelo de dados/RBAC, pagamentos, segurança, roadmap e plano de entrega em docs/.
+3. Todos os documentos de docs/arquitetura/, incluindo Clean Architecture, aplicações, monorepo e qualidade.
+4. Prompt AG-00, fases, backlog, ADRs pendentes e checklist em docs/antigravity/.
+5. Quando disponíveis, ia/contexto/00-INDEX.md, regras RN/ST/ADR e escopo congelado da demo.
 
-## Antes de qualquer mudança
+## Antes de codificar
 
-1. Descubra a raiz do workspace e leia seu `AGENTS.md`, `LEIA-ME.md` e as instruções do repo.
-2. Confirme o repositório/remote, branch, HEAD, status, arquivos modificados/não rastreados e presença/localização da demonstração.
-3. Não sobrescreva, apague, mova, faça reset ou faça checkout destrutivo. Não esconda nem descarte trabalho existente.
-4. Se a demo estiver fora do repo, registre caminho, stack, telas e fluxos observáveis; peça ao usuário para disponibilizar arquivos apenas se forem indispensáveis para um critério bloqueante.
-5. Leia primeiro `ia/contexto/00-INDEX.md`; consulte regras por RN/ST/ADR e o escopo da demo. Não copie prompts/agentes privados para o repositório de produto.
-6. Compare documentos com a implementação real. README, mockup, tarefa e comentário não provam funcionalidade.
+Execute AG-00 sem editar código: confirme workspace, repo, branch, HEAD, status, mudanças locais, demo, stack e fluxos observáveis. A auditoria GitHub anterior viu um scaffold; o proprietário confirma uma demonstração básica. Localize as cópias e não presuma que sejam iguais.
 
-## Fonte de verdade e estado
+Execute AG-01: valide as decisões de arquitetura, compatibilidade e layout greenfield; produza ADRs e plano. Mostre onde o demo ficará preservado. Se o checkout/demo não puder ser entendido ou houver mudanças locais em risco, pare a operação dependente e reporte o bloqueio específico.
 
-- `ia/contexto/02-regras-negocio.md`, `03-estados-os.md`, `04-rbac.md`, `05-modelo-dados.md`, `06-api.md`, `08-decisoes.md` e `09-escopo-demo.md` contêm as regras do MVP local quando estão disponíveis.
-- `codigo/docs/` (ou `docs/` se o repo for raiz) documenta visão completa, decisões, requisitos, roadmap e critérios. Atualize a documentação correspondente quando o código mudar regra, estado, permissão, dado, endpoint ou decisão.
-- Demo/MVP de estética, sistema completo e expansão por dez segmentos são camadas distintas. Preserve o objetivo completo; entregue por fases com o núcleo de estética como primeira fatia validável.
-- Trate preços, permanência, taxas, PSP, impostos, contratos, consentimentos e políticas de retenção ainda abertas como decisões pendentes; nunca invente uma regra comercial/legal como se fosse aprovada.
+## Arquitetura-alvo
 
-## Forma de trabalhar
+- Monorepo com deployments independentes: API, worker, web marketing, web consumidor, web prestador, admin e apps móveis consumidor/prestador.
+- Começar com monólito modular; extrair serviço só por justificativa mensurável.
+- Clean Architecture por domínio: apresentação/adapters dependem de application/domain; domínio não importa NestJS, Prisma, banco, HTTP ou framework.
+- SOLID protege regras e substituição de infraestrutura; não crie abstração genérica sem necessidade.
+- Backend é a autoridade de negócio e autorização. Frontends não acessam banco e não importam módulos privados da API.
+- REST/OpenAPI versionado é a proposta inicial; clients de front são gerados do contrato.
+- Compartilhar tokens e contratos neutros; separar estado, sessão, permissão e dependências de cada app.
+- PostgreSQL, RLS, ORM, outbox, fila/cache, cloud e versões exatas dependem das ADRs e de testes de compatibilidade/segurança.
+- Consulte documentação oficial atual antes de escolher versão de framework. Use releases estáveis/suportadas.
 
-1. Inicie com AG-00. Depois escolha apenas tarefas cujas dependências estejam concluídas e que caibam em uma mudança revisável.
-2. Planeje uma fatia vertical por tarefa: dados/migration, regra de domínio, API, autorização, interface, testes e documentação necessários para o comportamento escolhido.
-3. Antes de editar, declare objetivo, requisitos/RN, arquivos prováveis, critérios de aceite, riscos e itens fora do escopo.
-4. Mantenha a estrutura e stack já comprovadas no checkout. Se arquitetura ou stack precisar mudar, compare opções e registre ADR; não reescreva o projeto inteiro por preferência.
-5. Use provedores e mocks para integrações até o PSP/serviço real ter decisão e configuração segura. Nunca coloque chaves ou dados reais nos commits, prompts ou logs.
-6. Escreva testes junto com a funcionalidade. Siga `ia/processo/PROTOCOLO-VERIFICACAO.md`: verificação local prevista no fim da tarefa, uma rodada; revisão de segurança para auth, RBAC, multi-tenant, finanças, uploads e webhooks.
-7. Atualize a seção Entrega da tarefa com arquivos, comportamento, testes executados, resultado, contexto atualizado e pendências.
-8. Pare no fim da tarefa/épico definido, reporte o que está pronto e a próxima tarefa desimpedida. Não faça merge, push, deploy ou operação com dados reais sem pedido explícito.
+## Processo por tarefa
 
-## Requisitos transversais de segurança
+1. Siga gates e dependências; uma fatia vertical revisável por tarefa.
+2. Antes de editar, escreva objetivo, evidência atual, RN/ADR, arquivos, critérios, riscos e fora de escopo.
+3. Inclua testes com o comportamento e validações de boundaries arquiteturais.
+4. Atualize contexto/docs quando mudar regra, estado, permissão, API, dado ou arquitetura.
+5. Execute verificação final conforme processo local; revise diff, migrations, secrets e multi-tenancy.
+6. Registre handoff: comportamento, arquivos, testes/resultados, decisões e próxima tarefa.
+7. Preserve alterações existentes. Não use reset/clean nem checkout destrutivo.
+8. Não faça push/merge/deploy, use produção ou processe pagamentos reais sem pedido explícito.
 
-- Toda leitura/escrita de tenant valida o escopo no servidor; ID previsível não autoriza acesso.
-- RBAC, escopo de unidade e entitlement são controles separados e cumulativos. Ocultar tela não substitui autorização.
-- Serializadores removem campos sensíveis/financeiros para perfis sem permissão (RN-82).
-- Valores monetários usam Decimal; estado financeiro e histórico são auditáveis/append-only conforme regras.
-- Transições de OS passam por máquina de estados única no backend.
-- Webhooks e cobranças são idempotentes e autenticados; dados de cartão ficam no PSP.
-- Uploads têm validação e acesso controlado. Logs minimizam dado pessoal e nunca registram credenciais.
-- Dados de veículo/histórico entre prestadores não são compartilhados automaticamente.
-- Segmente acesso administrativo interno; acesso de suporte tem justificativa, escopo e expiração.
+## Segurança e estabilidade
 
-## Critérios de conclusão do sistema
+- Sessão, tenant, unidade, RBAC, ownership e entitlement são verificações distintas e cumulativas no servidor.
+- Toda leitura/escrita verifica escopo; caches não cruzam usuários/tenants.
+- Campos sensíveis/financeiros não autorizados são removidos da resposta.
+- Dinheiro usa Decimal + moeda; eventos e ledger são auditáveis; OS usa máquina única de estado.
+- Webhooks autenticados/idempotentes; transações DB não ficam abertas em chamadas externas.
+- Uploads privados, limitados e validados; logs redigem PII/tokens.
+- Admin com MFA/segregação; suporte temporário justificado e limitado.
+- Offline não apresenta ações críticas como concluídas; conflitos/retries são visíveis.
+- Finalidade, retenção, direitos LGPD, backup/restore e resposta a incidentes fazem parte do gate de produção.
 
-Não declare “sistema completo” quando apenas a demo, telas, mocks ou documentação estiverem prontos. A conclusão exige:
+## Critério de pronto
 
-- Requisitos do índice e backlog mapeados a funcionalidades e critérios de aceite.
-- Testes unitários, integração, autorização, isolamento tenant e E2E dos fluxos prioritários.
-- Segurança, privacidade, monitoramento, backup/restauração e operação documentados e exercitados.
-- Pendências de produto/comercial/jurídico identificadas como aprovadas ou resolvidas.
-- Guia de setup executável validado em ambiente limpo; nenhum segredo real no Git.
-- Demonstração/piloto validado com usuários e sem bloqueadores críticos.
+Tarefa exige aceite observado, testes adequados, revisão de autorização/tenant, diff limpo, docs e instrução de execução. Fase exige seu gate. Sistema completo ainda exige operação, privacidade, segurança, restore, monitoramento, suporte, piloto e decisões comerciais/jurídicas aprovadas.
 
-Comece AG-00 agora: apenas inspecione e entregue um inventário curto, um mapa de lacunas e uma proposta de sequência. Não altere código durante AG-00.
+Comece por AG-00. Não altere código nessa primeira tarefa.

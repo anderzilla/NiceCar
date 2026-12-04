@@ -17,6 +17,7 @@
 | [08 — roadmap, riscos e testes](08-ROADMAP-RISCOS-E-TESTES.md) | Fases, riscos e estratégia de validação |
 | [09 — auditoria técnica](09-AUDITORIA-TECNICA.md) | Evidências verificadas no workspace e GitHub |
 | [10 — plano de entregas](10-PLANO-DE-ENTREGAS.md) | Entregáveis separados entre docs, código, infraestrutura e testes |
+| [Blueprint de arquitetura](arquitetura/README.md) | Arquitetura greenfield, aplicações, Clean Architecture, qualidade e operação |
 | [Pacote Antigravity](antigravity/README.md) | Prompt mestre e pacote de tarefas para desenvolver o sistema completo |
 
 ## Escopo em camadas
