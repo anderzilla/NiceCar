@@ -1,19 +1,19 @@
 # ADRs propostas e decisões técnicas
 
-As linhas abaixo registram a direção definida e as validações que ainda precisam ocorrer. O Antigravity não deve tratar proposta como implementação pronta.
+As linhas abaixo registram a direção definida e as validações que ainda precisam ocorrer. O Antigravity não deve tratar proposta como implementação pronta. As ADRs formais detalhadas com alternativas, consequências e riscos residem em [docs/adr/README.md](../adr/README.md).
 
 | ID | Decisão/direção | Estado |
 |---|---|---|
-| ADR-NC-001 | Base de produção greenfield; demo permanece referência preservada | Direção confirmada |
-| ADR-NC-002 | Monólito modular antes de microserviços | Proposta |
-| ADR-NC-003 | Monorepo com deploy separado por app/API/worker | Proposta |
-| ADR-NC-004 | Backend central escrito em Python; FastAPI candidato. Web com Next.js/React; mobile com React Native | Linguagens/frameworks principais confirmados; FastAPI a validar |
-| ADR-NC-005 | PostgreSQL; ORM isolado em adapters | Proposta |
-| ADR-NC-006 | REST/OpenAPI versionado e client gerado | Proposta |
-| ADR-NC-007 | Separar experiências web e mobile por público; compartilhar API Python | Direção confirmada |
-| ADR-NC-008 | Memberships + escopo; RLS opcional após validação de pooling | Proposta |
-| ADR-NC-009 | Outbox + worker Python; sem broker distribuído inicialmente | Proposta |
-| ADR-NC-010 | OpenTelemetry para sinais correlacionados | Proposta |
+| ADR-NC-001 | Base de produção greenfield; demo permanece referência preservada | Direção confirmada ([ADR-001](../adr/ADR-001-monorepo-e-separacao-superficies.md)) |
+| ADR-NC-002 | Monólito modular antes de microserviços | Aceita no scaffold ([ADR-003](../adr/ADR-003-dados-compartilhados-isolamento-e-console.md)) |
+| ADR-NC-003 | Monorepo com deploy separado por app/API/worker | Aceita ([ADR-001](../adr/ADR-001-monorepo-e-separacao-superficies.md)) |
+| ADR-NC-004 | Backend central escrito em Python (FastAPI no scaffold). Web com Next.js/React; mobile com React Native (Expo) | Aceita para scaffold; hospedagem web pendente ([ADR-002](../adr/ADR-002-stack-python-nextjs-react-native.md), [ADR-005](../adr/ADR-005-hospedagem-web-e-decisoes-pendentes.md)) |
+| ADR-NC-005 | PostgreSQL 16; ORM (proposta SQLAlchemy 2 + Alembic) isolado em adapters | Aceita para PostgreSQL; ORM a confirmar antes da 1ª migration ([ADR-003](../adr/ADR-003-dados-compartilhados-isolamento-e-console.md)) |
+| ADR-NC-006 | REST/OpenAPI versionado e validação de contrato em `packages/api-contracts` | Aceita ([ADR-002](../adr/ADR-002-stack-python-nextjs-react-native.md)) |
+| ADR-NC-007 | Separar experiências web e mobile por público + console interno isolado; compartilhar API Python | Aceita ([ADR-001](../adr/ADR-001-monorepo-e-separacao-superficies.md)) |
+| ADR-NC-008 | Memberships + escopo + `VehicleAccessGrant`; RLS opcional após validação de pooling | Aceita em princípios; RLS a validar ([ADR-003](../adr/ADR-003-dados-compartilhados-isolamento-e-console.md)) |
+| ADR-NC-009 | Outbox + worker Python; sem broker distribuído inicialmente | Proposta adotada no scaffold ([ADR-005](../adr/ADR-005-hospedagem-web-e-decisoes-pendentes.md)) |
+| ADR-NC-010 | OpenTelemetry para sinais correlacionados | Proposta ([ADR-005](../adr/ADR-005-hospedagem-web-e-decisoes-pendentes.md)) |
 
 ## Fronteira Python e Next.js
 

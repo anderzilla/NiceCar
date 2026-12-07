@@ -1,43 +1,28 @@
 #!/usr/bin/env bash
-# Verificação final de tarefa — roda UMA vez, só no que mudou, com saída curta.
-#   pnpm verify                 # pacotes afetados desde $VERIFY_BASE (padrão origin/main)
-#   pnpm verify --only=backend  # só um pacote (após corrigir uma falha)
-#   pnpm verify --full          # tudo + e2e do roteiro da demo (antes de merge/sprint)
-set -uo pipefail
-cd "$(git rev-parse --show-toplevel)"
+# Verificação poliglota do monorepo Nice Car (Python + JS/TS + OpenAPI + Segredos).
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$(dirname "$SCRIPT_DIR")"
 
-BASE="${VERIFY_BASE:-origin/main}"
-git rev-parse --verify -q "$BASE" >/dev/null || BASE="HEAD~1"
-MAX_LINES="${VERIFY_MAX_LINES:-80}"
-MODE="affected"; ONLY=""
-for arg in "$@"; do
-  case "$arg" in
-    --full) MODE="full" ;;
-    --only=*) MODE="only"; ONLY="${arg#--only=}" ;;
-    --verbose) MAX_LINES=100000 ;;
-  esac
-done
+echo "==> 1/5 Verificação de segredos e arquivos proibidos"
+uv run python scripts/check-secrets.py
 
-case "$MODE" in
-  full)     FILTER=() ;;
-  only)     FILTER=(--filter="${ONLY}") ;;
-  affected) FILTER=(--filter="...[${BASE}]") ;;
-esac
+echo "==> 2/5 Contrato OpenAPI (apps/api -> packages/api-contracts)"
+uv run python scripts/export-openapi.py --check
 
-LOG="$(mktemp)"
-pnpm turbo run lint typecheck test "${FILTER[@]}" --output-logs=errors-only --continue >"$LOG" 2>&1
-STATUS=$?
+echo "==> 3/5 Python (ruff, mypy, pytest)"
+uv run ruff check apps/api apps/worker scripts
+uv run ruff format --check apps/api apps/worker scripts
+uv run mypy apps/api apps/worker
+uv run pytest
 
-if [[ "$MODE" == "full" && $STATUS -eq 0 ]]; then
-  pnpm --filter web exec playwright test --reporter=line >>"$LOG" 2>&1 || STATUS=$?
-fi
+echo "==> 4/5 Formatação JS/TS (prettier)"
+corepack pnpm run format:check
 
-if [[ $STATUS -eq 0 ]]; then
-  SUMMARY="$(grep -E 'Tasks:|Cached:' "$LOG" | tail -n 2 | tr '\n' ' ')"
-  echo "VERIFY: ok ($MODE) ${SUMMARY}"
-else
-  echo "VERIFY: falhou ($MODE, base $BASE) — mostrando só erros:"
-  grep -vE '^\s*$|cache (hit|miss)|^\s*•|Packages in scope|Running .* in [0-9]+ packages' "$LOG" | tail -n "$MAX_LINES"
-fi
-rm -f "$LOG"
-exit $STATUS
+echo "==> 5/5 Workspaces JS/TS (build, lint, typecheck, test)"
+corepack pnpm -r run build
+corepack pnpm -r run lint
+corepack pnpm -r run typecheck
+corepack pnpm -r run test
+
+echo "VERIFY: OK"

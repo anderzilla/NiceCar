@@ -1,27 +1,72 @@
-# NiceCar
+# Nice Car
 
-SaaS para operação de estabelecimentos automotivos, com gestão web, PWA de operação e portal do cliente. O produto tem uma visão de ecossistema mais ampla, documentada em [docs/00-INDICE-E-ESCOPO.md](docs/00-INDICE-E-ESCOPO.md). A demonstração existente é uma referência inicial; o sistema completo ainda precisa ser desenvolvido por etapas.
+Plataforma automotiva da CodeMatrix composta por **três sites públicos/operacionais**, **um console interno CodeMatrix**, **dois aplicativos móveis** e **um backend Python + plataforma de dados compartilhados**.
 
-## Estrutura
+> **Estado atual:** base técnica preparada, organizável e verificável (scaffolds independentes + documentação + CI). **Nenhuma funcionalidade de negócio foi implementada ainda.** Consulte [docs/setup/00-BASELINE-E-PLANO.md](docs/setup/00-BASELINE-E-PLANO.md) e [docs/setup/01-PRONTO-PARA-DESENVOLVIMENTO.md](docs/setup/01-PRONTO-PARA-DESENVOLVIMENTO.md).
 
-| Pasta | Conteúdo |
-|---|---|
-| apps/api | API central em Python (framework a confirmar por ADR) |
-| apps/worker | Jobs assíncronos em Python |
-| apps/web-* | Marketing, consumidor, prestador e admin com Next.js/React |
-| apps/mobile-* | Apps móveis de consumidor/prestador com React Native |
-| packages/* | Contratos, client gerado, tokens e configurações compartilháveis |
-| infra | Ambientes, deploy e observabilidade |
-| docs | Requisitos, arquitetura, auditoria e execução assistida |
+---
 
-A arquitetura web Next.js pode usar Node.js na ferramenta de desenvolvimento/build e, conforme renderização e hospedagem, no runtime web. Isso não cria um backend de negócio em Node: a API central e os jobs são Python. Consulte [ADRs](docs/arquitetura/08-DECISOES-ARQUITETURAIS.md).
+## Mapa de aplicações e pacotes
 
-A estrutura de aplicação atual deve ser conferida antes de cada execução. Consulte [auditoria técnica](docs/09-AUDITORIA-TECNICA.md) e revalide o demo no workspace correto.
+| Pasta | Tipo / Stack | Finalidade |
+|---|---|---|
+| `apps/api` | Python (FastAPI) | API central compartilhada (`/health`, `/api/v1/{public,consumer,provider,internal}/*`) |
+| `apps/worker` | Python | Jobs assíncronos / outbox do monólito modular |
+| `apps/site-prestador` | Next.js / React | Site comercial B2B para prestadores (planos, módulos e contato) |
+| `apps/site-consumidor` | Next.js / React | Site do consumidor final (descoberta, conta, garagem e solicitações) |
+| `apps/painel-prestador` | Next.js / React | Painel web exclusivo do prestador (tenant, unidades e módulos contratados) |
+| `apps/console-codematrix` | Next.js / React | Console interno separado da CodeMatrix (plataforma, contratos, suporte auditado e operação emergencial) |
+| `apps/app-consumidor` | React Native (Expo) | Aplicativo móvel do consumidor final |
+| `apps/app-prestador` | React Native (Expo) | Aplicativo móvel do prestador (estabelecimento e campo autorizado) |
+| `packages/api-contracts` | TypeScript + OpenAPI | Contrato OpenAPI exportado de `apps/api` e tipos compartilhados |
+| `packages/design-tokens` | TypeScript | Tokens visuais compartilhados entre web e mobile |
+| `packages/auth-client` | TypeScript | Tipos de audiência/sessão (sem regras de autorização no frontend) |
+| `packages/shared-utils` | TypeScript | Utilitários puros sem regra de negócio |
+| `infra/local` | Docker Compose | PostgreSQL 16 local para desenvolvimento |
+| `docs/` | Markdown | Estratégia, arquitetura, ADRs, segurança, bloqueios e guias de setup |
+| `scripts/` | Python / Shell / PowerShell | Verificação poliglota, checagem de segredos e validação de contrato OpenAPI |
 
-## Documentação e implementação
+Node.js é usado apenas para tooling, build e camada de apresentação web (Next.js). **A API central e toda lógica de negócio são Python.** Nenhum frontend acessa o banco de dados diretamente.
 
-Comece pelo [índice e escopo](docs/00-INDICE-E-ESCOPO.md). O [plano de entregas](docs/10-PLANO-DE-ENTREGAS.md) separa documentação, código, infraestrutura e testes. O [pacote Antigravity](docs/antigravity/README.md) contém o prompt mestre, a sequência de fases, tarefas, decisões pendentes e critérios de aceite. Os [agentes especializados](docs/agents/README.md) apoiam produto, arquitetura, desenvolvimento, UX, testes e operação.
+---
 
-## Começando
+## Comandos verificados
 
-Os comandos de instalação e execução dependem dos manifests e serviços efetivamente presentes no checkout. Siga a documentação de execução depois da revalidação do ambiente; não presuma que o scaffold esteja pronto para rodar.
+Pré-requisitos: Python `3.12` + `uv`, Node.js `20.18+` (verificado em `24.19.0`) + Corepack (`pnpm@9.12.0`).
+
+```powershell
+# Instalação determinística
+corepack pnpm install --frozen-lockfile
+uv sync --all-packages --dev
+
+# Verificação completa (segredos + OpenAPI + Python + JS/TS + builds)
+powershell -ExecutionPolicy Bypass -File scripts/verify.ps1   # Windows
+bash scripts/verify.sh                                        # Linux / macOS / CI
+
+# Verificações individuais
+uv run python scripts/check-secrets.py
+uv run python scripts/export-openapi.py --check
+uv run ruff check apps/api apps/worker scripts
+uv run mypy apps/api apps/worker
+uv run pytest
+corepack pnpm -r run build
+corepack pnpm -r run lint
+corepack pnpm -r run typecheck
+corepack pnpm -r run test
+
+# PostgreSQL local (opcional no scaffold; requer Docker Desktop ativo)
+docker compose -f infra/local/docker-compose.yml up -d
+```
+
+---
+
+## Documentação principal
+
+- [Estratégia técnica e de produto (decisão vigente)](docs/11-ESTRATEGIA-TECNICA-NICECAR.md)
+- [Baseline técnico e plano de preparação](docs/setup/00-BASELINE-E-PLANO.md)
+- [Pronto para desenvolvimento (evidências e próximos passos)](docs/setup/01-PRONTO-PARA-DESENVOLVIMENTO.md)
+- [Guia de acessos e ambiente local](docs/setup/02-ACESSOS-E-AMBIENTE.md)
+- [Mapa de aplicações, domínios, identidade e ambientes](docs/arquitetura/09-MAPA-APLICACOES-DOMINIOS-E-AMBIENTES.md)
+- [Limites do Console CodeMatrix e da API](docs/seguranca/01-LIMITES-CONSOLE-E-API.md)
+- [Inventário de bloqueios comerciais, jurídicos e fiscais](docs/comercial/01-INVENTARIO-BLOQUEIOS.md)
+- [ADRs formais](docs/adr/README.md)

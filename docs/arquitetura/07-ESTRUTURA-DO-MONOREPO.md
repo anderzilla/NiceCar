@@ -1,35 +1,43 @@
-# Estrutura proposta do monorepo
+# Estrutura do monorepo
 
-Este é um alvo documental, não uma declaração de arquivos já existentes. Criar depois do AG-00/01 sem apagar ou substituir o demo. API e worker de negócio são Python. Next.js/React é a camada web; React Native é a camada mobile.
+> **Atualizado em 07/12/2026:** alinhado à convenção oficial de [docs/11-ESTRATEGIA-TECNICA-NICECAR.md](../11-ESTRATEGIA-TECNICA-NICECAR.md) e [ADR-001](../adr/ADR-001-monorepo-e-separacao-superficies.md).
+
+API e worker de negócio são Python (`uv`). As quatro aplicações web usam Next.js/React (`pnpm`/Turborepo) e os dois aplicativos móveis usam React Native/Expo (`pnpm`).
 
 ~~~text
 apps/
-  api/                       # Python: API central e composição
-  worker/                    # Python: jobs assíncronos do monólito
-  web-marketing/             # Next.js/React
-  web-consumer/              # Next.js/React
-  web-provider/              # Next.js/React
-  web-admin/                 # Next.js/React, acesso restrito
-  mobile-consumer/           # React Native
-  mobile-provider/           # React Native
+  api/                       # Python (FastAPI): API central e composição
+  worker/                    # Python: jobs assíncronos / outbox do monólito
+  site-prestador/            # Next.js/React: site comercial B2B
+  site-consumidor/           # Next.js/React: descoberta e conta do consumidor
+  painel-prestador/          # Next.js/React: gestão operacional do tenant
+  console-codematrix/        # Next.js/React: console interno CodeMatrix (acesso restrito)
+  app-consumidor/            # React Native (Expo): app móvel do consumidor
+  app-prestador/             # React Native (Expo): app móvel do prestador e campo
 
 packages/
-  api-contracts/             # OpenAPI e regras de compatibilidade
-  api-client/                # gerado, não editar à mão
-  design-tokens/             # tokens cross-platform
-  ui-web/                    # UI web sem regra de negócio
-  ui-native/                 # UI mobile sem regra de negócio
-  test-support/              # fixtures fictícias
+  api-contracts/             # OpenAPI exportado pela API e regras de compatibilidade
+  design-tokens/             # Tokens visuais cross-platform compartilháveis
+  auth-client/               # Tipos e contrato de sessão/audiências (sem autorização local)
+  shared-utils/              # Utilitários puros sem regra de negócio duplicada
 
 infra/
-  local/                     # serviços locais, sem segredos
-  deploy/                    # IaC após escolha de cloud
-  observability/
+  local/                     # Serviços locais (PostgreSQL Docker Compose, sem segredos)
+  deploy/                    # IaC após escolha de cloud (ADR-005)
+  observability/             # Configurações futuras de telemetria
 
 docs/
-  agents/                    # papéis e prompts especializados
-  arquitetura/
-  antigravity/
+  setup/                     # Baseline, acessos, ambiente e checklist pronto para dev
+  arquitetura/               # Blueprint, mapa de aplicações, domínios e ambientes
+  adr/                       # ADRs formais (decisões aceitas e pendentes)
+  produto/                   # Índice de produto e 10 módulos verticais
+  comercial/                 # Inventário de bloqueios comerciais, jurídicos e fiscais
+  operacao/                  # Guias e runbooks operacionais
+  seguranca/                 # Limites do console CodeMatrix e da API
+  agents/                    # Papéis e prompts especializados
+  antigravity/               # Pacote de execução Antigravity
+
+scripts/                     # Verificação poliglota, checagem de segredos e OpenAPI
 ~~~
 
 ## Dependências permitidas
