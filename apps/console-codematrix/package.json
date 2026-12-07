@@ -16,12 +16,12 @@
     "@nicecar/design-tokens": "workspace:*",
     "@nicecar/shared-utils": "workspace:*",
     "next": "^15.5.0",
-    "react": "19.0.0",
+    "react": "19.3.1",
     "react-dom": "19.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
-    "@types/react": "19.0.10",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.0.4"
   }
 }
