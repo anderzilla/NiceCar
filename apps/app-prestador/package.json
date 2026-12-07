@@ -15,7 +15,7 @@
     "@nicecar/auth-client": "workspace:*",
     "@nicecar/design-tokens": "workspace:*",
     "@nicecar/shared-utils": "workspace:*",
-    "expo": "~53.0.0",
+    "expo": "~58.1.1",
     "react": "19.0.0",
     "react-native": "0.79.2"
   },
