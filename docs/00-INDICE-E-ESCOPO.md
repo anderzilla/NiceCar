@@ -17,6 +17,7 @@
 | [08 — roadmap, riscos e testes](08-ROADMAP-RISCOS-E-TESTES.md) | Fases, riscos e estratégia de validação |
 | [09 — auditoria técnica](09-AUDITORIA-TECNICA.md) | Evidências verificadas no workspace e GitHub |
 | [10 — plano de entregas](10-PLANO-DE-ENTREGAS.md) | Entregáveis separados entre docs, código, infraestrutura e testes |
+| [11 — estratégia e arquitetura NiceCar](11-ESTRATEGIA-TECNICA-NICECAR.md) | Plano consolidado de negócio, superfícies, operação, dados, riscos e fases |
 | [Blueprint de arquitetura](arquitetura/README.md) | Arquitetura greenfield, Python, Next.js/React, mobile, Clean Architecture e qualidade |
 | [Agentes e princípios de UX](agents/README.md) | Papéis Antigravity e orientação de usabilidade para públicos automotivos |
 | [Pacote Antigravity](antigravity/README.md) | Prompt vigente, fases, backlog e critérios de aceite |
