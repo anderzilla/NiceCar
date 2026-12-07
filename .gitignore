@@ -1,22 +1,35 @@
-# dependências e builds
+# Dependências e builds JS/TS
 node_modules/
 dist/
 build/
 .next/
+next-env.d.ts
 .turbo/
+.expo/
 coverage/
 *.tsbuildinfo
 
-# ambiente
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Variáveis de ambiente (nunca versionar segredos)
 .env
 .env.*
 !.env.example
+!apps/**/.env.example
 
-# capacitor / mobile
-apps/app-oficina/android/app/build/
-apps/app-oficina/ios/App/Pods/
+# Mobile nativo gerado
+apps/app-consumidor/android/
+apps/app-consumidor/ios/
+apps/app-prestador/android/
+apps/app-prestador/ios/
 
-# sistema / editor
+# Sistema / editor
 .DS_Store
 Thumbs.db
 .idea/

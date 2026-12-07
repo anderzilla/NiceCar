@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Nice Car Consumidor",
+    "slug": "nicecar-consumidor",
+    "scheme": "nicecar-consumidor",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android"],
+    "newArchEnabled": true
+  }
+}

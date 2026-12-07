@@ -1,3 +1,8 @@
 packages:
-  - "apps/*"
+  - "apps/site-prestador"
+  - "apps/site-consumidor"
+  - "apps/painel-prestador"
+  - "apps/console-codematrix"
+  - "apps/app-consumidor"
+  - "apps/app-prestador"
   - "packages/*"

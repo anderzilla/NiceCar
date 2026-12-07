@@ -1,0 +1,15 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nicecar-worker"
+version = "0.1.0"
+description = "Worker assíncrono / outbox da plataforma Nice Car (scaffold)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pydantic-settings>=2.6,<3.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nicecar_worker"]

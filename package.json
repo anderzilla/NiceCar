@@ -2,17 +2,22 @@
   "name": "nicecar",
   "private": true,
   "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20.18.0"
+  },
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format:check": "prettier --check \"apps/{site-prestador,site-consumidor,painel-prestador,console-codematrix,app-consumidor,app-prestador}/**/*.{ts,tsx,json}\" \"packages/**/*.{ts,tsx,json}\"",
     "verify": "bash scripts/verify.sh",
-    "verify:full": "bash scripts/verify.sh --full",
-    "db:migrate": "pnpm --filter backend exec prisma migrate dev",
-    "db:seed": "pnpm --filter backend exec prisma db seed",
-    "demo:reset": "pnpm --filter backend run demo:reset"
+    "verify:full": "bash scripts/verify.sh --full"
   },
   "devDependencies": {
-    "turbo": "^2.1.0",
-    "prettier": "^3.3.3"
+    "prettier": "^3.3.3",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
   }
 }
