@@ -18,6 +18,12 @@
 | [09 — auditoria técnica](09-AUDITORIA-TECNICA.md) | Evidências verificadas no workspace e GitHub |
 | [10 — plano de entregas](10-PLANO-DE-ENTREGAS.md) | Entregáveis separados entre docs, código, infraestrutura e testes |
 | [11 — estratégia e arquitetura NiceCar](11-ESTRATEGIA-TECNICA-NICECAR.md) | Plano consolidado de negócio, superfícies, operação, dados, riscos e fases |
+| [12 — planejamento estratégico de execução](12-PLANO-ESTRATEGICO-EXECUCAO-NICECAR.md) | Plano 2 para lançamento fechado, salvaguardas do Plano 1 e preparação posterior do Plano 3 |
+| [13 — checklist de produção e independência futura](13-CHECKLIST-PRODUCAO-E-FUTURA-INDEPENDENCIA-NICECAR.md) | Live test de produção e preparação documental para possível separação futura |
+| [14 — identidade visual e fluxos](14-IDENTIDADE-VISUAL-E-FLUXOS-NICECAR.md) | Direção visual, protótipos, jornadas e pacote de identidade |
+| [Fluxograma editável](FLUXOGRAMA-NICECAR.drawio) | Visão geral editável no diagrams.net |
+| [Como editar o fluxograma](COMO-EDITAR-FLUXOGRAMA-NICECAR.md) | Instruções para abrir, editar e exportar o diagrama |
+| [Fundamentos visuais](design-system-foundations.md) | Tokens e princípios de interface por público |
 | [Blueprint de arquitetura](arquitetura/README.md) | Arquitetura greenfield, Python, Next.js/React, mobile, Clean Architecture e qualidade |
 | [Agentes e princípios de UX](agents/README.md) | Papéis Antigravity e orientação de usabilidade para públicos automotivos |
 | [Pacote Antigravity](antigravity/README.md) | Prompt vigente, fases, backlog e critérios de aceite |
