@@ -63,6 +63,11 @@ docker compose -f infra/local/docker-compose.yml up -d
 ## Documentação principal
 
 - [Estratégia técnica e de produto (decisão vigente)](docs/11-ESTRATEGIA-TECNICA-NICECAR.md)
+- [Planejamento estratégico de execução](docs/12-PLANO-ESTRATEGICO-EXECUCAO-NICECAR.md)
+- [Checklist de live test e independência futura](docs/13-CHECKLIST-PRODUCAO-E-FUTURA-INDEPENDENCIA-NICECAR.md)
+- [Identidade visual e fluxos](docs/14-IDENTIDADE-VISUAL-E-FLUXOS-NICECAR.md)
+- [Pacote visual e protótipo conceitual](deliverables/NiceCar_Visual_Identity/README.md)
+- [Fluxograma editável](docs/FLUXOGRAMA-NICECAR.drawio) · [como editar](docs/COMO-EDITAR-FLUXOGRAMA-NICECAR.md)
 - [Baseline técnico e plano de preparação](docs/setup/00-BASELINE-E-PLANO.md)
 - [Pronto para desenvolvimento (evidências e próximos passos)](docs/setup/01-PRONTO-PARA-DESENVOLVIMENTO.md)
 - [Guia de acessos e ambiente local](docs/setup/02-ACESSOS-E-AMBIENTE.md)

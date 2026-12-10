@@ -5,6 +5,8 @@
 **Estado:** proposta consolidada para decisão antes do desenvolvimento  
 **Escopo:** estratégia de negócio, modelo operacional, arquitetura lógica, dados, segurança, pagamentos, riscos e execução. Não descreve código já entregue.
 
+> **Atualização estratégica:** a sequência aprovada agora é cobrir as salvaguardas do Plano 1, executar o Plano 2 até um lançamento emergencial para público fechado e, após esse marco, iniciar a preparação do Plano 3. O Plano 3 não converte automaticamente o piloto nem libera expansão pública. Fases, gates e critérios estão em [12-PLANO-ESTRATEGICO-EXECUCAO-NICECAR.md](12-PLANO-ESTRATEGICO-EXECUCAO-NICECAR.md).
+
 ## 1. Resumo executivo
 
 Nice Car deve ser estruturado como uma plataforma automotiva com dois negócios relacionados, mas com contratos, operações e contas financeiras distintos:
@@ -426,4 +428,3 @@ Estas respostas desbloqueiam decisões de arquitetura/implementação com impact
 ---
 
 **Status final desta análise:** plano pronto para orientar decisões e especificação. O desenvolvimento deve começar somente depois do gate de baseline e das perguntas bloqueadoras pertinentes. Esta análise não implementa código nem infraestrutura; as recomendações permanecem propostas até aprovação e validação no repositório.
-
