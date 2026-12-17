@@ -1,0 +1,23 @@
+NICE CAR — CONCEITO DE IDENTIDADE VISUAL
+
+COMO VISUALIZAR
+1. Extraia o arquivo NiceCar_Visual_Identity.zip mantendo os arquivos juntos.
+2. Abra index.html em um navegador atualizado (Chrome, Edge ou Firefox).
+3. Use os botões no topo para alternar entre as três propostas.
+4. Use os filtros para ver as telas do consumidor ou do prestador.
+
+O QUE ESTÁ NO PROTÓTIPO
+- Três direções visuais: Blue Performance, Rosso Corsa e Satin Atelier.
+- Acabamento esportivo sutil com textura fosca de couro e pesponto vermelho em pontos de destaque.
+- Cinco exemplos responsivos: site do consumidor, app do consumidor, site do prestador,
+  painel web do prestador e app do prestador.
+- Imagens conceituais originais; veículos, marcas e telas são fictícios.
+
+COMO EDITAR
+- O arquivo index.html contém estrutura, estilos e interações; pode ser editado em VS Code,
+  Notepad++ ou outro editor de texto/código.
+- As cores de cada tema são controladas por variáveis CSS no início do bloco de estilos.
+- As imagens hero-blue.png, hero-rosso.png e hero-satin.png são usadas como fundos dos
+  respectivos temas. Mantenha-as na mesma pasta do index.html ou atualize os caminhos.
+- Este material é uma proposta visual para discussão, não é implementação de produto,
+  validação de marca ou especificação final de interface.

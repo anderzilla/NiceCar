@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" role="img" aria-labelledby="title desc">
+  <title id="title">Nice Car</title>
+  <desc id="desc">Assinatura tipográfica Nice Car com símbolo original em forma de N.</desc>
+  <rect x="3" y="3" width="90" height="90" rx="22" fill="#0B1A2B"/>
+  <path d="M25 69V27h10l26 27V27h10v42H61L35 42v27z" fill="#F3F5F7"/>
+  <path d="M53 69l8-8h11l-8 8z" fill="#1673ED"/>
+  <path d="M19 81h58" stroke="#B94147" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5" opacity=".88"/>
+  <text x="116" y="63" fill="#0B1A2B" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="43" letter-spacing="4">NICE CAR</text>
+</svg>

@@ -1,0 +1,112 @@
+flowchart TD
+  subgraph S1[1 · Descobrir no site ou app]
+    A[Primeiro acesso<br/>Site ou app] --> ENTRY{Entrar, criar conta<br/>ou explorar?}
+    ENTRY -->|Explorar sem conta| B[Escolher categoria<br/>ou descrever a necessidade]
+    ENTRY -->|Criar conta| ON1[Confirmar telefone ou e-mail]
+    ON1 --> ON2[Informar nome e dados essenciais]
+    ON2 --> ON3[Entender cadastro global<br/>e escolher compartilhamentos]
+    ON3 --> ON4[Adicionar veículo<br/>placa ou manual]
+    ON4 --> ON5[Salvar endereço<br/>ou escolher depois]
+    ON5 --> ON6[Chegar à busca com garagem pronta]
+    ON6 --> B
+    ENTRY -->|Já tenho conta| ON7[Entrar e retomar a busca]
+    ON7 --> B
+    B --> C[Informar região<br/>CEP, cidade ou localização]
+    C --> D{Localização permitida?}
+    D -->|Sim| E[Buscar prestadores próximos]
+    D -->|Não| F[Digitar região ou endereço]
+    F --> E
+    E --> G{Há resultados?}
+    G -->|Não| G0[Explicar ausência<br/>ampliar região, retirar filtro ou pedir ajuda]
+    G0 --> B
+    G -->|Sim| H[Resultados em lista e mapa]
+    H --> I[Filtrar e ordenar<br/>categoria, região, horário, distância, preço informado]
+    I --> J[Comparar prestadores<br/>reputação, quantidade de avaliações e perfil]
+    J --> K[Ver detalhes do prestador]
+  end
+
+  subgraph S2[2 · Cadastrar e preparar o pedido]
+    K --> AUTH{Está autenticado?}
+    AUTH -->|Sim| ACT{Quer tirar dúvida antes?}
+    AUTH -->|Não| M[Entrar ou criar conta<br/>sem perder busca/perfil]
+    M --> M1[Confirmar contato e dados essenciais]
+    M1 --> M2[Explicar cadastro global<br/>e controles de privacidade]
+    M2 --> M3[Rever compartilhamentos<br/>por finalidade e prestador]
+    M3 --> ACT
+    ACT -->|Sim| CHAT[Enviar mensagem ou abrir chat]
+    ACT -->|Não| N[Iniciar pedido]
+    CHAT --> CHATQ{Vai solicitar o serviço?}
+    CHATQ -->|Sim| N
+    CHATQ -->|Ainda não| K
+    N --> O{Veículo cadastrado?}
+    O -->|Não| P[Adicionar veículo<br/>placa ou cadastro manual]
+    O -->|Sim| Q[Selecionar veículo]
+    P --> P1[Revisar marca, modelo e ano]
+    P1 --> P2[Salvar na garagem]
+    P2 --> Q
+    Q --> R{Endereço salvo?}
+    R -->|Não| T[Digitar endereço ou usar localização<br/>confirmar número e ponto no mapa]
+    R -->|Sim| U[Selecionar endereço de atendimento]
+    T --> U
+  end
+
+  subgraph S3[3 · Confirmar solicitação e orçamento]
+    U --> V[Descrever serviço<br/>texto simples, fotos opcionais e horário]
+    V --> W[Revisar resumo<br/>prestador, veículo, local, condições e cobrança]
+    W --> X[Enviar solicitação]
+    X --> Y[Pedido enviado<br/>aguardando resposta do prestador]
+    Y --> Z{Prestador aceita?}
+    Z -->|Não / sem resposta| Z0[Mostrar recusa ou atraso<br/>alternativas e ajuda]
+    Z0 --> H
+    Z -->|Sim| AA[Pedido aceito<br/>iniciar conversa e acompanhar]
+    AA --> AB[Receber diagnóstico e orçamento]
+    AB --> AC[Conferir itens, mão de obra,<br/>total, prazo, validade e condições]
+    AC --> AD{Decisão do consumidor}
+    AD -->|Aprovar| AE[Registrar aprovação<br/>com versão, usuário e data]
+    AD -->|Pedir ajuste| AF[Enviar pergunta ou solicitar revisão]
+    AF --> AB
+    AD -->|Recusar| AG[Registrar recusa<br/>cancelar ou escolher alternativa]
+    AG --> H
+  end
+
+  subgraph S4[4 · Acompanhar serviço]
+    AE --> AH[Prestador inicia serviço aprovado]
+    AH --> AI[Timeline de etapas<br/>recebido, diagnóstico, execução]
+    AI --> AJ[Mensagens e alertas<br/>no app/site e canais configurados]
+    AJ --> AK{Mudou preço, escopo ou prazo?}
+    AK -->|Sim| AL[Novo orçamento/alteração<br/>aguardar decisão explícita]
+    AL --> AD
+    AK -->|Não| AM{Serviço pronto?}
+    AM -->|Ainda não| AI
+    AM -->|Sim| AN[Alerta: serviço pronto]
+  end
+
+  subgraph S5[5 · Conferir, aceitar e concluir]
+    AN --> AO[Revisar execução,<br/>valor final, fotos e documentos]
+    AO --> AP{Aceita a conclusão?}
+    AP -->|Sim| AQ[Confirmar recebimento/conclusão]
+    AP -->|Não, há problema| AR[Relatar divergência<br/>e enviar evidência opcional]
+    AP -->|Precisa esclarecer| AS[Abrir conversa com prestador]
+    AR --> AT[Tratar com prestador/suporte<br/>sem apagar a trilha do serviço]
+    AS --> AT
+    AT --> AO
+    AQ --> AU[Pagamento ou baixa<br/>conforme responsável e método informados]
+    AU --> AV[Comprovante e resumo final<br/>serviço, valores e garantia aplicável]
+    AV --> AW[Convidar para avaliar<br/>pode avaliar depois ou pular]
+  end
+
+  subgraph S6[6 · Histórico e próxima visita]
+    AW --> AX[Histórico da garagem<br/>todos os serviços do consumidor]
+    AX --> AY[Filtrar por veículo, data,<br/>categoria, prestador ou status]
+    AY --> AZ[Abrir detalhe<br/>orçamentos, chat, recibos, fotos e avaliação]
+    AZ --> BA[Recontatar, abrir suporte<br/>ou solicitar cópia/gerir privacidade]
+  end
+
+  E -. falha de conexão .-> ERR1[Preservar busca e permitir tentar de novo]
+  C -. GPS negado .-> F
+  M -. código inválido .-> ERR2[Explicar erro e reenviar código<br/>sem perder o contexto]
+  P -. busca de placa falha .-> ERR3[Continuar cadastro manual]
+  X -. envio falha .-> ERR4[Manter rascunho e impedir pedido duplicado]
+  AJ -. sem conexão .-> ERR5[Exibir última atualização<br/>e mensagens pendentes]
+  AM -. sem prestador/disponibilidade .-> Z0
+  AW -. sem avaliação .-> AX
